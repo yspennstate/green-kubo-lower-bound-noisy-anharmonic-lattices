@@ -1,0 +1,26 @@
+beta=0.0
+  a=6.0098  b=0.0000  <J,F>/N=0.9985 (theory T^2=1.0)
+  |E[AF|q,p^2]|/|AF| (sign average, 400 draws) = 0.4768 (Monte Carlo zero is about 0.050)
+  lower bound on kappa = 0.1664
+  t= 15.0  kappa(t)=0.1797 +- 0.0045
+  t= 30.0  kappa(t)=0.1832 +- 0.0045
+  t= 45.0  kappa(t)=0.1871 +- 0.0046
+  t= 60.0  kappa(t)=0.1922 +- 0.0045
+  exact harmonic kappa = 0.1910
+beta=1.0
+  a=7.9603  b=116.8544  <J,F>/N=0.9945 (theory T^2=1.0)
+  |E[AF|q,p^2]|/|AF| (sign average, 400 draws) = 0.0487 (Monte Carlo zero is about 0.050)
+  lower bound on kappa = 0.0151
+  t= 15.0  kappa(t)=0.4618 +- 0.0124
+  t= 30.0  kappa(t)=0.4703 +- 0.0124
+  t= 45.0  kappa(t)=0.4731 +- 0.0123
+  t= 60.0  kappa(t)=0.4672 +- 0.0124
+exact sign enumeration on a ring of 6:
+beta=1.0
+  a=8.1728  b=137.9692  <J,F>/N=1.0067 (theory T^2=1.0)
+  |E[AF|q,p^2]|/|AF| (sign average, 64 draws) = 0.0000 (Monte Carlo zero is about 0.125)
+  lower bound on kappa = 0.0130
+  t=  1.0  kappa(t)=0.1723 +- 0.0070
+  t=  2.0  kappa(t)=0.2776 +- 0.0117
+  t=  3.0  kappa(t)=0.3383 +- 0.0143
+  t=  4.0  kappa(t)=0.3759 +- 0.0160

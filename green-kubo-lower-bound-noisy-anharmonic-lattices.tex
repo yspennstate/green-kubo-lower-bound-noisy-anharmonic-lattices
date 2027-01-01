@@ -1,0 +1,598 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdflinkmargin\else\newdimen\pdflinkmargin\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\Sex}{S_{\mathrm{ex}}}
+\newcommand{\fa}{\mathsf a}
+\newcommand{\fb}{\mathsf b}
+
+\title{A Green--Kubo lower bound for the thermal conductivity\\ of noisy anharmonic lattices without convexity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider finite lattices of anharmonic oscillators with one real displacement per site, in any dimension, perturbed by a noise that conserves energy. The interaction need not be convex: it is only required that its derivatives of orders $2$ to $M+2$ do not vanish simultaneously, uniformly. Under this condition and a uniform moment condition on the derivatives of the potentials, we prove that the Green--Kubo conductivity for the velocity-flip noise is bounded above and below uniformly in the volume. For the momentum-exchange noise we bound the Hamiltonian part of the conductivity from below. For the noisy rotor chain studied by De Roeck and Huveneers, whose conductivity is at most $C_m\varepsilon^m$ at noise strength of order $\varepsilon^{m+1}$, we obtain the lower bound $c\,\varepsilon^{m+3}$, with the infinite-volume limit taken first. The proof constructs a local function whose Liouville derivative, averaged over the signs of the momenta, is a discrete gradient of a power of the kinetic energy. The construction iterates the commutators of the one-site Liouville fields. Positivity in the uniformly convex velocity-flip case was claimed earlier by others, and for momentum exchange in the unpinned chain with even, non-negative interaction a stronger result of Bernardin is available. Existence of the conductivity and Fourier's law are not addressed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Fourier's law for chains and lattices of anharmonic oscillators remains open. A standard route is to perturb the Hamiltonian dynamics by a stochastic noise which conserves energy, so that the Gibbs measure stays invariant and some ergodicity is supplied by the noise. In linear response the conductivity is then given by the Green--Kubo formula, a space--time variance of the total energy current; see \cite{Bernardin09} for a review. For anharmonic interactions even the existence of this limit is, in general, unknown. One can still ask whether the Green--Kubo expression is bounded and bounded away from zero.
+
+The upper bound is elementary. The lower bound is not: it requires that the current cannot be removed, even approximately, by adding a time derivative of an observable. In this paper we prove such a lower bound for a class of interactions that includes rotors, double wells and the pure quartic interaction.
+
+\subsection{Results}\label{sec:results-summary}
+Under the hypotheses of Section~\ref{sec:setting}:
+\begin{itemize}[leftmargin=*]
+\item Theorem~\ref{thm:flip}: for velocity flips, $c\le\kappa_N(\lambda)\le C$ uniformly in the volume and in $\lambda\in(0,1]$.
+\item Theorem~\ref{thm:ex}: for the energy-conserving momentum-exchange noise, the Hamiltonian part of the conductivity is bounded below in the same uniform sense.
+\item Proposition~\ref{prop:rotor}: for the noisy rotor chain of \cite{DRH}, the conductivity is at least $c\,\varepsilon^{m+3}$, complementing their upper bound $C_m\varepsilon^m$.
+\item Proposition~\ref{prop:M}: the moment hypothesis holds for positions on a circle in any dimension, and, under growth and integrability conditions on the potentials, for translation-invariant chains with real displacements, pinned or unpinned.
+\end{itemize}
+In all statements about infinite volume, the limit $N\to\infty$ is taken at fixed $\lambda>0$, and $\lambda\downarrow0$ afterwards. The order matters for chains with free ends (Remark~\ref{rem:order}).
+
+\subsection{Earlier work}\label{sec:literature}
+\paragraph{The noises.} The energy-conserving noise given by a random exchange of momenta between neighbours, used in Theorem~\ref{thm:ex}, is studied for (an)harmonic lattices by Bernardin \cite{Bernardin09}; see also \cite{Bernardin08}. The momentum-conserving noise of Basile, Bernardin and Olla \cite{BBO} is a different model, not treated here. The velocity-flip noise for anharmonic chains is studied by Bernardin and Olla \cite{BernardinOlla}.
+
+\paragraph{Bounds for anharmonic chains.} For the exchange noise, \cite[Proposition~1]{Bernardin09} gives a uniform upper bound under a bound on the variance of the total current, and \cite[Proposition~2]{Bernardin09} gives a lower bound, uniform in $\lambda$ and $N$, for the unpinned chain in $d=1$ assuming only bounded variances of $V'(r_0)$ and $V''(r_0)$, with $V$ smooth, non-negative and even. There the author states that the lower bound is expected in general but that it could be proved only in that case. For even, non-negative $V$ in that case, \cite[Proposition~2]{Bernardin09} is stronger than our Theorem~\ref{thm:ex}. For the flip noise, \cite{BernardinOlla} proves existence of the Green--Kubo limit under the conditions stated there and an upper bound (Proposition~4); a lower bound for general unpinned anharmonic chains when the exchange noise is added to the flips (Proposition~5); and a lower bound with flips alone for the Toda chain (Proposition~8). On flips alone the authors write that they ``are not able to obtain pertinent lower bounds'' except for the exponential interaction. The Toda interaction is not covered by our hypotheses.
+
+\paragraph{Disordered harmonic lattices.} Uniform upper and lower bounds were obtained for random masses and exchange noise in any dimension \cite{Bernardin08}, improved for velocity flips in \cite{DVL}, and obtained for random pinning and velocity flips in $d=1$ \cite[Theorem~2]{BernardinHuveneers}, where the dependence of the conductivity on the noise strength is identified.
+
+\paragraph{A prior public claim.} A public, AI-assisted submission of December 13, 2026 \cite{Titov}, marked as accepted on the board where it was posted and, to our knowledge, not published in a journal or on arXiv, claims positivity of the conductivity for velocity flips for a harmonically pinned quartic ring and for unpinned chains with smooth uniformly convex interaction of polynomial growth. In the unpinned case it uses the test function that our construction reduces to when $V''\ge c>0$ (Section~\ref{sec:convex}). We claim no priority for that case.
+
+\paragraph{Related rigorous results.} Diffusive hydrodynamic limits are known for harmonic chains with flips \cite{KOS16,KOS26} and in related forced or thermostatted settings \cite{KLO1,KLO2}, for an anharmonic chain with a noise that also acts on the positions, under a condition of near-harmonicity \cite{OllaSasada}, and for a deterministic dynamics with a chaotic external field \cite{CLO}. In the weak-coupling regime see \cite{LiveraniOlla,BHLLO}; in particular \cite[Proposition~8.6]{BHLLO} shows that for the rotor chain with flips of strength $\varsigma$ the leading coefficient of the formal expansion is at least $c\,\varsigma$. De Roeck and Huveneers \cite{DRH} prove the upper bound $C_m\varepsilon^m$ for the rotor chain quoted above.
+
+\paragraph{What appears to be new.} We are not aware of earlier volume-uniform lower bounds for velocity flips alone with a non-convex interaction, or with an anharmonic interaction in $d\ge2$; for the exchange noise with anharmonic interaction and either pinning or $d\ge2$; or of the lower bound of Proposition~\ref{prop:rotor} with the noise strength tied to the coupling.
+
+\subsection{Method}\label{sec:method}
+Write $A=\sum_xL_x$ for the Liouville operator, split into one-site parts. For neighbouring sites $0$ and $1$ the commutator $[L_0,L_1]$ equals $-V''(q_1-q_0)$ times the rotation of the momenta $(p_0,p_1)$. Iterating commutators produces the functions $p_x^{2k}V^{(k+2)}$, which under the finite-type condition cannot vanish simultaneously unless $p_0=p_1=0$. A sum of squares then solves a divergence equation explicitly, with global bounds, and yields a local function $f$ with
+\[
+\Pi Af=p_0^{2n}-p_1^{2n},
+\]
+where $\Pi$ averages over the signs of the momenta. Summing over translates, $\Pi A F=0$, while $\ip JF$ is extensive and explicitly computable. A two-step Cauchy--Schwarz inequality for the resolvent converts this into the lower bound. The use of commutators is reminiscent of H\"ormander's bracket condition \cite{Hormander}, and the representation of gradients as averaged Liouville images is the basic issue in Varadhan's non-gradient method \cite{Varadhan}.
+
+\section{Setting and statements}\label{sec:setting}
+
+\subsection{Lattice, Hamiltonian, Gibbs measure}\label{sec:model}
+\phantomsection\label{def:Lambda}Let $\Lambda_N=(\Z/N\Z)^d$ with $N\ge5$, and \phantomsection\label{def:e}let $e=e_1$ be the first unit vector. \phantomsection\label{def:qp}Each site $x$ carries a position $q_x\in Q$ and a momentum $p_x\in\R$, \phantomsection\label{def:Q}where $Q$ is $\R$ or the circle $\T=\R/2\pi\Z$. \phantomsection\label{def:H}The Hamiltonian is
+\[
+H=\sum_x\frac{p_x^2}{2}+\sum_xU_x(q_x)+\sum_{b=(x,x+e_i)}V_b(q_{x+e_i}-q_x),
+\]
+\phantomsection\label{def:UV}where the potentials $U_x,V_b$ are smooth and may depend on the site or bond, so that disorder is allowed. \phantomsection\label{def:rb}We write $r_b$ for the argument of $V_b$. \phantomsection\label{def:Tmu}For a temperature $T>0$ let $\mu\propto e^{-H/T}\,dq\,dp$ be the Gibbs probability measure on the state space $\Omega_N$, \phantomsection\label{def:ip}with expectation $\E$, scalar product $\ip\cdot\cdot$ and norm $\nm\cdot$ in $L^2(\mu)$.
+
+\phantomsection\label{def:G}\begin{definition}[Hypotheses]
+\textbf{(G)} One of the following holds:
+(a) $Q=\T$ and $U_x,V_b$ are periodic;
+(b) $Q=\R$, $H$ has compact sublevel sets and $e^{-H/T}$ is integrable;
+(c) $Q=\R$, $U_x=0$, the $V_b$ are coercive, $e^{-H/T}$ is integrable after the common shift of all $q_x$ is factored out, and $\Omega_N$ is the state space modulo that shift (all functions used are then shift invariant).
+
+\textbf{(F)}\phantomsection\label{def:F} (\emph{uniform finite type}) There are an integer $M\ge0$\phantomsection\label{def:M} and $c_F>0$ such that $\sum_{k=2}^{M+2}\lvert V_b^{(k)}(r)\rvert^2\ge c_F$ for all $r$ and all bonds $b$ in direction $e$.
+
+\phantomsection\label{def:condM}\textbf{(M)} For all integers $a,m\ge1$, the moments $\E\lvert U_x^{(a)}(q_x)\rvert^m$ and $\E\lvert V_b^{(a)}(r_b)\rvert^m$ are bounded uniformly in $x$, $b$ and $N$.
+\end{definition}
+
+Condition (F) holds for uniformly convex $V$ (with $M=0$), for every polynomial of degree at least $2$, and for every non-constant real-analytic periodic $V$: if all derivatives of order $\ge2$ vanished at one point, $V$ would be affine and hence constant, and compactness gives a uniform $c_F$. It fails for the Toda interaction, whose derivatives of order $\ge2$ all tend to $0$ at $+\infty$, and for potentials that are affine on an interval. Condition (M) involves only derivatives of order at least one; it does not require $U_x$ or $V_b$ themselves to be integrable.
+
+\subsection{Dynamics and current}\label{sec:dynamics}
+\phantomsection\label{def:Hx}Put $H_x=\partial H/\partial q_x$ \phantomsection\label{def:Lx}and $L_x=p_x\partial_{q_x}-H_x\partial_{p_x}$; \phantomsection\label{def:A}the Liouville operator is $A=\sum_xL_x$. Each $L_x$ is antisymmetric in $L^2(\mu)$ and annihilates $H$.
+
+\phantomsection\label{def:S}The velocity-flip noise is $Sf=\tfrac12\sum_x(f\circ\sigma_x-f)$, where $\sigma_x$ reverses the sign of $p_x$; thus $-Sp_x=p_x$. \phantomsection\label{def:Sex}The exchange noise is $\Sex=\tfrac12\sum_{b=(y,z)}Y_b^2$, \phantomsection\label{def:Yb}where the sum is over all bonds and $Y_{(y,z)}=p_y\partial_{p_z}-p_z\partial_{p_y}$. \phantomsection\label{def:gamma}Fix $\gamma>0$; \phantomsection\label{def:L}the generators are $L=A+\gamma S$ and $L_{\mathrm{ex}}=A+\gamma\Sex$. Both preserve $\mu$.
+
+\phantomsection\label{def:ex}The local energy is $\mathsf e_x=p_x^2/2+U_x(q_x)+\tfrac12\sum_{b\ni x}V_b$. \phantomsection\label{def:J}The Hamiltonian energy current in direction $e$ and its total are
+\[
+j_x=-\tfrac12\,(p_x+p_{x+e})\,V'_{(x,x+e)}(q_{x+e}-q_x),\qquad J=\sum_xj_x .
+\]
+\phantomsection\label{def:kappa}For $\lambda>0$ define
+\[
+\kappa_N(\lambda)=\frac{\ip{J}{(\lambda-L)^{-1}J}}{T^2N^d},
+\]
+\phantomsection\label{def:kappaH}and $\kappa^{\mathrm H}_N(\lambda)$ by the same formula with $L_{\mathrm{ex}}$ in place of $L$. These are Laplace transforms of the current autocorrelation; the Green--Kubo conductivity is, when the limits exist, $\lim_{\lambda\downarrow0}\lim_{N\to\infty}$.
+
+\subsection{Statements}\label{sec:statements}
+\phantomsection\label{def:n}Let $n=1$ if $M=0$ and $n=2(M+3)^2$ if $M\ge1$, \phantomsection\label{def:cn}and let $c_n=n\,(2n-1)!!\,T^{n+1}$.
+
+\begin{theorem}[Velocity flips]\label{thm:flip}
+Assume \textup{(G), (F), (M)}. There are numbers $\fa,\fb\ge0$, independent of $\gamma$ and $\lambda$ and bounded uniformly in $N$, such that for all $\lambda>0$,
+\begin{equation}\label{eq:flipbounds}
+\frac{c_n^2}{T^2\big[(\lambda+\gamma)\fa+\fb/(\lambda+2\gamma)\big]}\ \le\ \kappa_N(\lambda)\ \le\ \frac{\nm J^2}{T^2N^d(\lambda+\gamma)},
+\end{equation}
+and $\nm J^2/N^d$ is bounded uniformly in $N$. Consequently
+\[
+0<\liminf_{\lambda\downarrow0}\liminf_{N\to\infty}\kappa_N(\lambda)\le\limsup_{\lambda\downarrow0}\limsup_{N\to\infty}\kappa_N(\lambda)<\infty .
+\]
+\end{theorem}
+
+\begin{theorem}[Exchange noise]\label{thm:ex}
+Assume \textup{(G), (F), (M)}. There are numbers $\fa,\fa_1,\fa_2,\fb'$, bounded uniformly in $N$ and independent of $\gamma$ and $\lambda$, such that for all $\lambda>0$,
+\[
+\frac{c_n^2}{T^2\big[\lambda\fa+\gamma\fa_1+\fa_2\fb'/\gamma\big]}\ \le\ \kappa^{\mathrm H}_N(\lambda)\ \le\ \frac{\nm J^2}{T^2N^d(\lambda+d\gamma)} .
+\]
+\end{theorem}
+
+The exchange noise also transports energy by itself. With the normalisation above, the full conductivity contains, besides the Hamiltonian part, an additional contribution $\gamma/2$ coming from the quadratic variation of the martingale part of the energy current, so positivity of the full coefficient is immediate. The content of Theorem~\ref{thm:ex} concerns the Hamiltonian part.
+
+\phantomsection\label{def:gN}For the statements in the time variable set
+\[
+g_N(t)=\frac{1}{T^2N^dt}\,\E\Big(\int_0^tJ(s)\,ds\Big)^2,
+\]
+the expectation being over the stationary process.
+
+\begin{lemma}[From the resolvent to the time variance]\label{lem:tauber}
+Let the process with initial law $\mu$ have generator $L$ or $L_{\mathrm{ex}}$ and suppose that $\nm J^2\le C_0N^d$ uniformly in $N$. Then
+\[
+\limsup_{t\to\infty}\limsup_{N\to\infty}g_N(t)\ \ge\ 2\liminf_{\lambda\downarrow0}\liminf_{N\to\infty}\frac{\ip J{\mathcal R_\lambda J}}{T^2N^d},
+\]
+where $\mathcal R_\lambda$ is the resolvent of the generator. The same holds for free-ended chains with $N^d$ replaced by $N$.
+\end{lemma}
+\begin{proof}
+By stationarity, $\E(\int_0^tJ)^2=2\int_0^t(t-s)\ip{J}{e^{sL}J}\,ds$, so that
+\[
+\lambda^2\int_0^\infty te^{-\lambda t}g_N(t)\,dt=\frac{2\,\ip{J}{\mathcal R_\lambda J}}{T^2N^d}.
+\]
+Moreover $g_N(t)\le C_0t/T^2$, and $\lambda^2te^{-\lambda t}$ is a probability density on $(0,\infty)$. The reverse Fatou lemma gives
+\[
+2\limsup_{N}\frac{\ip J{\mathcal R_\lambda J}}{T^2N^d}\le\lambda^2\int_0^\infty te^{-\lambda t}\hat g(t)\,dt,\qquad\hat g=\limsup_Ng_N .
+\]
+As $\lambda\downarrow0$ the mass of the density escapes to infinity and the contribution of any bounded time interval vanishes (here $\hat g(t)\le C_0t/T^2$). Hence the upper limit of the right side is at most $\limsup_t\hat g(t)$.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{thm:flip}, $\limsup_t\limsup_Ng_N(t)>0$: in this sense the variance of the transferred energy grows at least diffusively, uniformly in the volume.
+\end{corollary}
+
+\subsubsection{The noisy rotor chain}\label{sec:rotor-statement}
+\phantomsection\label{def:eps}In \cite{DRH} one considers a chain with free ends, $q_x\in\T$, $x=1,\dots,N$, with
+\[
+H=\sum_{x=1}^N\frac{p_x^2}{2}+\varepsilon\sum_{x=1}^N\varpi\,(1-\cos q_x)+\varepsilon\sum_{x=1}^{N-1}\big(1-\cos(q_x-q_{x+1})\big),
+\]
+\phantomsection\label{def:varpi}where $\varpi\ge0$ is a fixed constant, \phantomsection\label{def:m}and generator $A+\varepsilon^{m+1}S'$ with $S'u=\sum_x(u\circ\sigma_x-u)$, $m\ge1$. \cite[Theorem~3]{DRH} states that for small $\varepsilon$,
+\[
+\lim_{t\to\infty}\limsup_{N\to\infty}g^{\mathrm{DRH}}_N(t)\le C_m\varepsilon^m,
+\]
+where $g^{\mathrm{DRH}}_N$ is $g_N$ (with $N^d=N$) formed from their total current, which places each bond energy on the left site of the bond.
+
+\begin{proposition}\label{prop:rotor}
+There is $c>0$, independent of $\varepsilon$, such that for all small $\varepsilon$,
+\[
+\limsup_{t\to\infty}\limsup_{N\to\infty}g^{\mathrm{DRH}}_N(t)\ \ge\ c\,\varepsilon^{m+3}.
+\]
+In particular, if the limit of \cite{DRH} exists, it lies between $c\,\varepsilon^{m+3}$ and $C_m\varepsilon^m$.
+\end{proposition}
+The exponents $m$ and $m+3$ do not match, and we make no claim about which is sharp.
+
+\section{Commutators and controlled functions}\label{sec:comm}
+
+Fix the bond $(0,e)$. Write $0$ and $1$ for its ends, $V$ for its potential, $r=q_1-q_0$, and \phantomsection\label{def:R}let $R=p_1\partial_{p_0}-p_0\partial_{p_1}$. Since $H$ is invariant under rotations of $(p_0,p_1)$, $R$ is antisymmetric in $L^2(\mu)$. \phantomsection\label{def:M01}Put
+\[
+M_0=p_1\partial_{q_0}-H_0\partial_{p_1},\qquad M_1=p_0\partial_{q_1}-H_1\partial_{p_0}.
+\]
+
+\begin{lemma}\label{lem:comm}
+For smooth $\Psi$ set $g_0=L_0\Psi$ and $g_1=L_1\Psi$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $[L_0,L_1]=-V''(r)\,R$;
+\item $[L_0,R]=-M_0$ and $p_0M_0\Psi=p_1g_0+H_0R\Psi$;
+\item $[L_1,R]=M_1$ and $p_1M_1\Psi=p_0g_1-H_1R\Psi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each identity is a direct computation. For (i), $L_0$ differentiates the coefficient $-H_1$ of $L_1$ and conversely, which gives $[L_0,L_1]=(\partial_{q_0}H_1)R$, and $\partial_{q_0}H_1=-V''(r)$.
+\end{proof}
+
+\phantomsection\label{def:Dc}\begin{definition}
+A smooth function $c$ of the phase point is \emph{controlled} if there is a differential operator $D_c$ on pairs $g=(g_0,g_1)$, a finite sum of compositions of $L_0,L_1$ with smooth coefficients, such that $c\,R\Psi=D_cg$ for every smooth $\Psi$, where $g=(L_0\Psi,L_1\Psi)$.
+\end{definition}
+Sums and smooth multiples of controlled functions are controlled.
+
+\begin{lemma}\label{lem:induction}
+For every integer $k\ge0$, the functions $p_0^{2k}V^{(k+2)}(r)$ and $p_1^{2k}V^{(k+2)}(r)$ are controlled, with operators of order at most $k+1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:comm}(i), $V''$ is controlled with $D_{V''}g=L_1g_0-L_0g_1$. Let $c$ be controlled. Applying $L_0$ to $cR\Psi=D_cg$ and using $L_0R=RL_0-M_0$,
+\[
+(L_0c)R\Psi=L_0(D_cg)-cR(L_0\Psi)+cM_0\Psi .
+\]
+The defining relation applied to $L_0\Psi$ gives $cR(L_0\Psi)=D_c(L_0g_0,L_1g_0)$. Multiplying by $p_0$ and using Lemma~\ref{lem:comm}(ii),
+\[
+(p_0L_0c)R\Psi=p_0L_0(D_cg)-p_0D_c(L_0g_0,L_1g_0)+c\,p_1g_0+H_0D_cg,
+\]
+whose right side involves $g$ only. Similarly, by Lemma~\ref{lem:comm}(iii),
+\[
+(p_1L_1c)R\Psi=p_1L_1(D_cg)-p_1D_c(L_0g_1,L_1g_1)-c\,p_0g_1+H_1D_cg.
+\]
+Now for $c=p_0^{2k}V^{(k+2)}(r)$ one has $p_0L_0c=-p_0^{2k+2}V^{(k+3)}-2kH_0c$, and for $c=p_1^{2k}V^{(k+2)}(r)$ one has $p_1L_1c=p_1^{2k+2}V^{(k+3)}-2kH_1c$. Since $2kHc$ is controlled, induction on $k$ finishes the proof. Each step raises the order by at most one.
+\end{proof}
+
+\section{Sum of squares and the local test function}\label{sec:local}
+
+\phantomsection\label{def:cj}List as $c_j$ the functions $V''$ and $p_0^{2k}V^{(k+2)}$, $p_1^{2k}V^{(k+2)}$ for $1\le k\le M$, with operators $D_j$ from Lemma~\ref{lem:induction}, \phantomsection\label{def:Delta}and set
+\[
+\Delta=\sum_jc_j^2=V''^2+\sum_{k=1}^M\big(V^{(k+2)}\big)^2\big(p_0^{4k}+p_1^{4k}\big).
+\]
+Then
+\begin{equation}\label{eq:DeltaR}
+\Delta\,R\Psi=\sum_jc_jD_jg .
+\end{equation}
+\phantomsection\label{def:rho}With $\rho^2=p_0^2+p_1^2$, the inequality $p_0^{4k}+p_1^{4k}\ge2^{1-2k}\rho^{4k}$ and (F) give $\Delta\ge c'\min(1,\rho^{4M})$ for a constant $c'>0$ depending on $M$ and $c_F$.
+
+\begin{lemma}\label{lem:G}
+\phantomsection\label{def:Gpoly}Let $a_0=1$, $a_k=a_{k-1}(2n-2k+1)/(2k+1)$, and $G=\sum_{k=0}^{n-1}a_kp_0^{2k+1}p_1^{2n-2k-1}$. Then $RG=p_1^{2n}-p_0^{2n}$.
+\end{lemma}
+\begin{proof}
+In $RG$ the coefficient of $p_1^{2n}$ is $a_0=1$, that of $p_0^{2k}p_1^{2n-2k}$ for $0<k<n$ is $(2k+1)a_k-(2n-2k+1)a_{k-1}=0$, and that of $p_0^{2n}$ is $-a_{n-1}$. Finally $a_{n-1}=\prod_{k=1}^{n-1}\frac{2n-2k+1}{2k+1}=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:w}
+\phantomsection\label{def:wj}The functions $w_j=c_jG/\Delta$, set to $0$ where $\rho=0$ if $M\ge1$, are of class $C^{M+2}$. Their derivatives up to order $M+2$ are bounded by polynomials in $p_0,p_1$ and finitely many derivatives $V^{(k)}(r)$, with constants depending only on $M$ and $c_F$.
+\end{lemma}
+\begin{proof}
+For $M=0$, $w=p_0p_1/V''$ and $\lvert V''\rvert\ge c_F^{1/2}$. Let $M\ge1$. Near $\rho=0$, a derivative of order $s\le M+2$ of $w_j$ is a sum of terms in which $b\le s$ derivatives fall on $G$, each bounded by a polynomial in the derivatives of $V$ times $\rho^{2n-b}\rho^{-4M(s-b+1)}$. The exponent is smallest at $b=0$, where it is at least $2n-4M(M+3)=4(M+3)^2-4M(M+3)=12(M+3)>s$. Hence all these derivatives tend to $0$ as $\rho\to0$. For $\rho\ge1$ we have $\Delta\ge c'$, and the bound follows from the quotient rule.
+\end{proof}
+
+\phantomsection\label{def:u}Let $D_j^*$ be the adjoint of $D_j$, so that $\E[w\,D_jg]=\E[g\cdot D_j^*w]$; it is computed by integration by parts using $L_x^*=-L_x$. Set $u=(u_0,u_1)=-\sum_jD_j^*w_j$. By Lemmas~\ref{lem:induction} and \ref{lem:w}, $u$ is of class $C^1$. For $\Psi\in C_c^\infty(\Omega_N)$, using Lemma~\ref{lem:G}, antisymmetry of $R$, and \eqref{eq:DeltaR},
+\begin{equation}\label{eq:weak}
+\E\big[\Psi(p_1^{2n}-p_0^{2n})\big]=-\E[(R\Psi)G]=-\sum_j\E[w_j\,D_jg]=\E[g_0u_0+g_1u_1].
+\end{equation}
+The functions $u_x$ depend only on $p_0,p_1$ and on the positions of the two ends of the bond and their neighbours. Since each $D_j$ has order at most $M+1$, Lemma~\ref{lem:w} and (M) show that $u_x$, its first derivatives in the momenta, and $L_yu_x$ have norms in $L^2(\mu)$ bounded uniformly in $N$ and in the bond.
+
+\phantomsection\label{def:Pi}Let $\Pi$ be the conditional expectation given $(q,(p_x^2)_x)$, that is, the average over all sign changes of the momenta. \phantomsection\label{def:f}Let $f_0$ be the part of $u_0$ odd in $p_0$ and even in $p_1$, let $f_1$ be the part of $u_1$ odd in $p_1$ and even in $p_0$, and let $f=f_0+f_1$.
+
+\begin{proposition}[The local identity]\label{prop:local}
+$f\in C^1$, $f,Af\in L^2(\mu)$ with norms bounded uniformly in $N$, and
+\[
+\Pi Af=p_0^{2n}-p_1^{2n}.
+\]
+\end{proposition}
+\begin{proof}
+Let $\Psi\in C_c^\infty$ be even in every $p_x$. Then $g_x=L_x\Psi$ is odd in $p_x$ and even in the other momenta, so $\E[g_0u_0+g_1u_1]=\E[g_0f_0+g_1f_1]$. By the same parity rules $\E[(L_x\Psi)f]$ vanishes for $x\ne0,1$ and equals $\E[g_xf_x]$ for $x=0,1$. Hence, by \eqref{eq:weak},
+\[
+\E\big[\Psi(p_1^{2n}-p_0^{2n})\big]=\E[(A\Psi)f]=-\E[\Psi\,Af].
+\]
+Even compactly supported smooth functions are dense among even functions in $L^2(\mu)$, which gives the claim.
+\end{proof}
+
+\phantomsection\label{def:F-fn}Let $f_b=f_{b,0}+f_{b,1}$ be this function built at the bond $b=(x,x+e)$, and let $F=\sum_xf_{(x,x+e)}$. Proposition~\ref{prop:local} telescopes on the torus:
+\begin{equation}\label{eq:PiAF}
+\Pi AF=\sum_x\big(p_x^{2n}-p_{x+e}^{2n}\big)=0 .
+\end{equation}
+
+\section{The pairing with the current}\label{sec:pairing}
+
+\begin{proposition}\label{prop:pairing}
+$\ip JF=c_nN^d$.
+\end{proposition}
+\begin{proof}
+It suffices to show $\ip{J}{f}=c_n$ at the bond $(0,e)$; no translation invariance is used. Since $f_0$ and $f_1$ depend on no momenta other than $p_0,p_1$, parity shows that only the terms of $J$ linear in $p_0$ pair with $f_0$, and those linear in $p_1$ with $f_1$. \phantomsection\label{def:W}Let $\Lambda$ consist of $0$, $e$ and their neighbours, let $y_1\in\{-1,0,1,2\}$ be the first coordinate of $y\in\Lambda$, and put $W=\sum_{y\in\Lambda}y_1\mathsf e_y$. For any coefficients $m_y$ one has
+\[
+L_x\Big(\sum_ym_y\mathsf e_y\Big)=\frac{p_x}{2}\sum_{y\sim x}(m_y-m_x)\,\partial_{q_x}V_{(xy)} .
+\]
+Consequently
+\[
+L_0W=-\tfrac{p_0}{2}\big(V'_{(-e,0)}+V'_{(0,e)}\big),\qquad L_1W=-\tfrac{p_1}{2}\big(V'_{(0,e)}+V'_{(e,2e)}\big),
+\]
+which are exactly the parts of $J$ linear in $p_0$ and in $p_1$. Therefore $\ip Jf=\E[(L_0W)f_0+(L_1W)f_1]$.
+
+We now use \eqref{eq:weak} with a cutoff. The function $W$ contains the potentials themselves, about which (M) says nothing, so it must be split. \phantomsection\label{def:Wsplit}Write
+\[
+W=W_{\mathrm{kin}}+W_{\mathrm q},\qquad W_{\mathrm{kin}}=\sum_{y\in\Lambda}y_1\frac{p_y^2}{2},
+\]
+where $W_{\mathrm q}$ depends on the positions only. \phantomsection\label{def:chi}Let $\chi\in C_c^\infty(\R)$ with $0\le\chi\le1$ and $\chi(0)=1$, and let $\chi_\theta=\chi(H/\theta)$. Then $\chi_\theta W\in C_c^\infty(\Omega_N)$ is even in the momenta and $L_x\chi_\theta=0$, so \eqref{eq:weak} and parity give
+\begin{equation}\label{eq:cut}
+\E\big[\chi_\theta\big((L_0W)f_0+(L_1W)f_1\big)\big]=\E\big[\chi_\theta W_{\mathrm{kin}}(p_1^{2n}-p_0^{2n})\big]+\E\big[\chi_\theta W_{\mathrm q}(p_1^{2n}-p_0^{2n})\big].
+\end{equation}
+The measure $\mu$, the function $\chi_\theta$ and $W_{\mathrm q}$ are invariant under the exchange of $p_0$ and $p_1$, and $\chi_\theta W_{\mathrm q}$ is bounded with compact support. Hence the last term vanishes \emph{for every} $\theta$. Now let $\theta\to\infty$. On the left, $L_xW$ involves only the first derivatives of the interaction, so (M) and the bounds on $f$ give an integrable majorant. In the first term on the right, $W_{\mathrm{kin}}$ has Gaussian moments. Therefore
+\[
+\ip Jf=\E\big[W_{\mathrm{kin}}(p_1^{2n}-p_0^{2n})\big].
+\]
+Terms with $y\ne0,e$ vanish by independence of the momenta, and $y=0$ has $y_1=0$. The term $y=e$ gives
+\[
+\tfrac12\big(\E p^{2n+2}-T\,\E p^{2n}\big)=\tfrac12\,T^{n+1}\big[(2n+1)!!-(2n-1)!!\big]=c_n,
+\]
+where $p$ is a centred Gaussian variable of variance $T$.
+\end{proof}
+
+\section{Velocity flips: proof of Theorem~\ref{thm:flip}}\label{sec:thm1}
+
+The Hamiltonian flow is global by (G) and preserves $\mu$; its generator $A$ is skew-adjoint in $L^2(\mu)$ and $C_c^1$ lies in its domain. Since $S$ is bounded and self-adjoint, $L=A+\gamma S$ with the domain of $A$ generates a contraction semigroup. Note that $J\in L^2(\mu)$ by (M). \phantomsection\label{def:h}Let $h=(\lambda-L)^{-1}J$.
+
+The function $F$ lies in the domain of $A$: with $\chi_\theta$ as above, $\chi_\theta F\in C_c^1$, $A(\chi_\theta F)=\chi_\theta AF$, and $A$ is closed. \phantomsection\label{def:B}Put $B=\lambda-\gamma S$. It is bounded, self-adjoint, satisfies $B\ge\lambda$, and commutes with the momentum reversal $p\mapsto-p$. Let $h=h_{\mathrm o}+h_{\mathrm e}$ be the decomposition into odd and even parts under this reversal. The function $F$ is odd and $A$ exchanges the two parities, so
+\[
+\ip JF=\ip{(\lambda-L)h}{F}=\ip{h}{BF}+\ip{h}{AF}=\ip{h_{\mathrm o}}{BF}+\ip{h_{\mathrm e}}{AF}.
+\]
+Applying the Cauchy--Schwarz inequality to each term and then in $\R^2$,
+\[
+\ip JF^2\le\ip{h}{Bh}\,\big(\ip{F}{BF}+\ip{AF}{B^{-1}AF}\big).
+\]
+Since $\ip{Ah}h=0$, we have $\ip h{Bh}=\ip{(\lambda-L)h}{h}=\ip Jh$. Therefore
+\begin{equation}\label{eq:resolvent}
+\ip{J}{(\lambda-L)^{-1}J}\ge\frac{\ip JF^2}{\ip F{BF}+\ip{AF}{B^{-1}AF}} .
+\end{equation}
+Also $\ip Jh^2\le\ip J{B^{-1}J}\,\ip h{Bh}$, so $\ip Jh\le\ip J{B^{-1}J}$. Because $-SJ=J$, this is the upper bound in \eqref{eq:flipbounds}. By parity, $\E[j_xj_y]=0$ unless the two bonds share a site, so (M) gives $\nm J^2\le CN^d$.
+
+It remains to estimate the denominator in \eqref{eq:resolvent}. \phantomsection\label{def:Fz}Group $F$ by parity: $F=\sum_zF_z$ with $F_z=f_{(z,z+e),0}+f_{(z-e,z),1}$, which is odd in $p_z$ and even in all other momenta. The $F_z$ are therefore orthogonal and $-SF_z=F_z$. \phantomsection\label{def:ab}Hence
+\[
+\ip F{BF}=(\lambda+\gamma)\nm F^2=(\lambda+\gamma)\,N^d\,\fa,\qquad\fa=N^{-d}\sum_z\nm{F_z}^2,
+\]
+and $\fa$ is bounded uniformly in $N$.
+
+The operator $L_y$ changes the parity in $p_y$ only. So $AF$ decomposes into a component odd in no momentum, $\sum_zL_zF_z$, and components odd in exactly two momenta $p_z,p_y$, namely $L_yF_z+L_zF_y$. The former is $\Pi AF=0$ by \eqref{eq:PiAF}. On the latter $-S=2$. Hence $\ip{AF}{B^{-1}AF}=\nm{AF}^2/(\lambda+2\gamma)$. Moreover
+\[
+\nm{AF}^2\le2\sum_{z\ne y}\nm{L_yF_z}^2=:N^d\,\fb,
+\]
+and $L_yF_z=0$ unless $y$ is within distance $3$ of $z$. By (M), $\fb$ is bounded uniformly in $N$. Inserting these estimates and Proposition~\ref{prop:pairing} into \eqref{eq:resolvent} and dividing by $T^2N^d$ gives the lower bound in \eqref{eq:flipbounds}. \qed
+
+\section{Exchange noise: proof of Theorem~\ref{thm:ex}}\label{sec:thm2}
+
+The vector fields $Y_b$ preserve $H$, and the stochastic flow generated by $L_{\mathrm{ex}}$ is smooth. Since it stays on energy shells, the semigroup preserves $C_c^\infty(\Omega_N)$, which is therefore a core. \phantomsection\label{def:D}For $h$ in the domain, $\ip{-L_{\mathrm{ex}}h}{h}=\gamma\mathcal D(h)$ with $\mathcal D(h)=\tfrac12\sum_b\nm{Y_bh}^2$, first on the core and then by closure. With $h=(\lambda-L_{\mathrm{ex}})^{-1}J$ this gives
+\begin{equation}\label{eq:energy}
+\ip Jh=\lambda\nm h^2+\gamma\mathcal D(h).
+\end{equation}
+Testing the resolvent equation against $\chi_\theta F$, first on the core, using $Y_b\chi_\theta=0$, and letting $\theta\to\infty$, we obtain
+\[
+\ip JF=\lambda\ip hF+\gamma\,\mathcal D(h,F)+\ip{h}{AF},
+\]
+where $\mathcal D(\cdot,\cdot)$ is the bilinear form of $\mathcal D$; here $Y_bF\in L^2$ by the momentum-derivative bounds of Section~\ref{sec:local}. The fields $Y_b$ commute with $p\mapsto-p$, so
+\[
+\ip JF=\lambda\ip{h_{\mathrm o}}F+\gamma\,\mathcal D(h_{\mathrm o},F)+\ip{h_{\mathrm e}}{AF}.
+\]
+By \eqref{eq:PiAF}, $AF=\sum_sg_s$, where $s=\{z,y\}$ runs over pairs of sites within distance $3$ and $g_s$ is odd exactly in $p_z,p_y$. For each $s$ choose a bond $b(s)$ with one end in $s$ and the other outside $s$. Rotating the two momenta of $b(s)$ by the angle $\pi$ changes the sign of $g_s$. Hence $g_s$ has mean zero on each orbit of this rotation, and the Poincar\'e inequality on the circle (constant $1$) gives
+\[
+\lvert\ip{h_{\mathrm e}}{g_s}\rvert\le\nm{Y_{b(s)}h_{\mathrm e}}\,\nm{g_s}.
+\]
+Each bond is chosen at most $m_d$ times, where $m_d$ depends on $d$ only. Hence
+\[
+\lvert\ip{h_{\mathrm e}}{AF}\rvert\le\big(2m_d\,\mathcal D(h_{\mathrm e})\big)^{1/2}\nm{AF}.
+\]
+The Cauchy--Schwarz inequality now yields
+\[
+\ip JF^2\le\big(\lambda\nm h^2+\gamma\mathcal D(h)\big)\Big(\lambda\nm F^2+\gamma\mathcal D(F)+\frac{2m_d\nm{AF}^2}{\gamma}\Big).
+\]
+\phantomsection\label{def:a1}The quantities $\fa=N^{-d}\nm F^2$, $\fa_1=N^{-d}\mathcal D(F)$ and $\fb'=N^{-d}\nm{AF}^2$ are bounded uniformly in $N$, by locality and the bounds of Section~\ref{sec:local}. With $\fa_2=2m_d$, the lower bound follows from \eqref{eq:energy} and Proposition~\ref{prop:pairing}.
+
+For the upper bound, $Y_{(y,z)}^2p_y=-p_y$, so $-\Sex J=d\,J$. By \eqref{eq:energy}, $\ip Jh=\ip h{(\lambda-\gamma\Sex)h}$, and the Cauchy--Schwarz inequality gives $\ip Jh\le\ip J{(\lambda-\gamma\Sex)^{-1}J}=\nm J^2/(\lambda+d\gamma)$. \qed
+
+\section{The noisy rotor chain: proof of Proposition~\ref{prop:rotor}}\label{sec:rotor}
+
+\paragraph{Replacing the current.} The current of \cite{DRH} and the current $J$ of Section~\ref{sec:dynamics} differ, up to an overall sign, by $A\Theta$ with $\Theta=\tfrac12\sum_bV_b$. Since $\Theta$ depends on positions only and the flips do not move positions, $\int_0^tA\Theta(s)\,ds=\Theta(t)-\Theta(0)$. At fixed $\varepsilon$, correlations in this one-dimensional Gibbs measure decay exponentially, uniformly in $N$, so $\operatorname{Var}\Theta=O(N)$. The second moment of this difference is thus $O(N)$, uniformly in $t$, and does not change $\limsup_t\limsup_Ng_N(t)$. We may therefore use $J$.
+
+\paragraph{The test function.} Here $V(r)=\varepsilon(1-\cos r)$, so $V''^2+V'''^2=\varepsilon^2$; thus (F) holds with $M=1$ and $n=32$. Let $F$ be the sum of the functions $f_{(x,x+1)}$ over the bonds $x=3,\dots,N-3$. Sections~\ref{sec:comm}--\ref{sec:pairing} apply at each of these bonds, with the pinning included in $H_x$. Then $\ip JF=c_n(N-5)$, while
+\[
+\Pi AF=p_3^{2n}-p_{N-2}^{2n}
+\]
+no longer vanishes; its norm is bounded independently of $N$ and $\varepsilon$.
+
+\paragraph{The resolvent bound.} The noise is $\gamma S$ with $\gamma=2\varepsilon^{m+1}$. The inequality \eqref{eq:resolvent} holds as before. On the component of $AF$ odd in no momentum, $B=\lambda$. Writing $\nm F^2=N\fa$ and $\nm{(1-\Pi)AF}^2=N\fb$, and $C_\Pi=\nm{\Pi AF}^2$, we get
+\begin{equation}\label{eq:freebound}
+\kappa_N(\lambda)\ge\frac{c_n^2\,(1-5/N)^2}{T^2\big[(\lambda+\gamma)\fa+\fb/(\lambda+2\gamma)+C_\Pi/(N\lambda)\big]} .
+\end{equation}
+
+\paragraph{Scaling in $\varepsilon$.} We have $\Delta=\varepsilon^2\Delta_1$ and $w_j=w_j^1/\varepsilon$ with $\Delta_1,w_j^1$ independent of $\varepsilon$. For $\varepsilon\le1$ the coefficients of $L_x$ and of the operators $D_j$ are bounded by polynomials in the momenta, uniformly in $\varepsilon$. Hence $f$ and $Af$ are $O(1/\varepsilon)$ in $L^2(\mu)$, so that $\fa,\fb\le C\varepsilon^{-2}$, whereas $c_n$ and $C_\Pi$ do not depend on $\varepsilon$.
+
+\paragraph{Order of limits.} First let $N\to\infty$ at fixed $\lambda>0$; the term $C_\Pi/(N\lambda)$ in \eqref{eq:freebound} disappears. Then let $\lambda\downarrow0$. For small $\varepsilon$ we have $\gamma\le1$, and therefore
+\[
+\liminf_{\lambda\downarrow0}\liminf_{N\to\infty}\kappa_N(\lambda)\ge c\,\varepsilon^2\gamma=2c\,\varepsilon^{m+3}.
+\]
+Since $\nm J^2\le CN$, Lemma~\ref{lem:tauber} gives $\limsup_t\limsup_Ng_N(t)\ge4c\,\varepsilon^{m+3}$. \qed
+
+\begin{remark}[Why the order of limits matters]\label{rem:order}
+\phantomsection\label{def:Phi}For the free-ended chain one has $J=L\Phi$ with $\Phi=\sum_xx\,\mathsf e_x$, because $S\Phi=0$. Assume in this remark that $\Phi\in L^2(\mu)$; this holds on the circle, and for polynomial potentials satisfying the hypotheses. Hence
+\[
+\ip J{(\lambda-L)^{-1}J}=\lambda\ip{J}{(\lambda-L)^{-1}\Phi}-\ip J\Phi .
+\]
+Here $\ip J\Phi=0$ by momentum parity, and as $\lambda\downarrow0$ the mean ergodic theorem gives $\lambda(\lambda-L)^{-1}\Phi\to P\Phi$, the projection on $\ker L=\ker L^*$; finally $\ip{L\Phi}{P\Phi}=0$. Therefore $\lim_{\lambda\downarrow0}\kappa_N(\lambda)=0$ for \emph{every} finite $N$. A positive bound can only be obtained by taking $N\to\infty$ before $\lambda\downarrow0$, and the term $C_\Pi/(N\lambda)$ in \eqref{eq:freebound} reflects exactly this.
+\end{remark}
+
+\section{When the moment condition holds}\label{sec:moments}
+
+\begin{proposition}\label{prop:M}
+Condition \textup{(M)} holds in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Q=\T$, any $d$, smooth periodic potentials whose derivatives of each order are bounded uniformly in $x$, $b$ and $N$.
+\item $d=1$, the same $U$ on every site and the same $V$ on every bond, $U,V\ge0$, $U(q)\to\infty$, $\int e^{-U/(2T)}dq<\infty$, and $\lvert U^{(a)}\rvert\le C_a(1+U)^{k_a}$, $\lvert V^{(a)}\rvert\le C_a(1+V)^{k_a}$.
+\item $d=1$, $U=0$, the same $V$ on every bond, $V\ge0$, $V(r)/\lvert r\rvert\to\infty$ as $\lvert r\rvert\to\infty$, and the derivative condition on $V$ of \textup{(b)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is clear. (b) \phantomsection\label{def:K}Let $\phi=e^{-U/(2T)}$ and $K(x,y)=\phi(x)e^{-V(y-x)/T}\phi(y)$, so that the partition function of the positions is $\operatorname{tr}K^N$. Since $K(x,y)\le\phi(x)\phi(y)$ and $\phi\in L^2$, the operator $K$ is Hilbert--Schmidt with a positive kernel. By Jentzsch's theorem \cite{Schaefer} its spectral radius $\ell$ is a simple eigenvalue which strictly dominates the rest of the spectrum ($K$ need not be symmetric). Hence $\operatorname{tr}K^N\ge\ell^N/2$ and $\nm{K^N}\le C\ell^N$ for large $N$, and
+\[
+\E\,\Xi(q_0)\le C\int\Xi\,\phi^2,\qquad\E\,\Xi(q_1-q_0)\le C\iint\Xi(y-x)\,e^{-V(y-x)/T}\phi(x)^2\phi(y)^2\,dx\,dy
+\]
+for $\Xi\ge0$. Take $\Xi=(1+U)^s$, respectively $(1+V)^s$, and note that $(1+V)^se^{-V/T}$ is bounded. H\"older's inequality handles products. Finitely many small $N$ are trivial.
+
+(c) On the ring the stretches satisfy $\sum_xr_x=0$. \phantomsection\label{def:nu}Let $\nu(r)\propto e^{-(V(r)-\tau r)/T}$ with $\tau$ chosen so that $\nu$ has mean zero; such $\tau$ exists by superlinearity, and the tilt does not change the conditioned law. The density of $r_0$ is $\nu(r)\,\nu^{*(N-1)}(-r)/\nu^{*N}(0)$. By the local limit theorem \cite{Petrov}, $\sup\nu^{*(N-1)}\le C/\sqrt N$ and $\nu^{*N}(0)\ge c/\sqrt N$ for large $N$. Hence $\E\,\Xi(r_0)\le C\int\Xi\,\nu$, and finitely many small $N$ are again trivial.
+\end{proof}
+
+In case (b) the hypothesis (G)(b) holds because $U$ is coercive and $V\ge0$. Together with (F), cases (b) and (c) cover, for instance, any polynomial interaction of even degree at least $2$ with positive leading coefficient (after adding a constant), including double wells and $r^4$, with suitable pinning in (b). The integer $n$ is $32$ for the rotor interaction and for $r^4-r^2$, and $50$ for $r^4$. For disordered chains with real displacements, or $d\ge2$ with real displacements, \textup{(M)} remains an assumption.
+
+\section{Examples and numerical checks}\label{sec:examples}
+
+\subsection{The convex case}\label{sec:convex}
+If $V''\ge c>0$ then $M=0$, $n=1$, $G=p_0p_1$, and the construction of Section~\ref{sec:local} reduces to
+\[
+f=(L_1-L_0)\,\frac{p_0p_1}{V''(r)},\qquad\Pi Af=p_0^2-p_1^2,\qquad\ip Jf=T^2 .
+\]
+As explained in Section~\ref{sec:literature}, positivity in this setting was claimed earlier for translation-invariant chains \cite{Titov}. For a weak interaction $V=\varepsilon v$ with $v$ uniformly convex and on-site forces of order one, one has $\fa,\fb=O(\varepsilon^{-2})$, so the lower bound of Theorem~\ref{thm:flip} is of order $\varepsilon^2$ at fixed $\gamma$.
+
+\subsection{The pinned harmonic chain}\label{sec:harmonic}
+Take $d=1$, $U(q)=q^2/2$, $V(r)=r^2/2$, $\gamma=T=1$. Then $J=-\tfrac12\sum_xp_x(q_{x+1}-q_{x-1})$, and one checks that $AJ=0$. Hence $(\lambda-L)^{-1}J=J/(\lambda+1)$ and $\kappa_N(\lambda)=\nm J^2/\big(N(\lambda+1)\big)$. The position covariance is the inverse of $K_{\mathrm h}=3-s_+-s_-$, where $s_\pm$ are the shifts, and in the limit $N\to\infty$ its entries are $C_k=z^{\lvert k\rvert}/\sqrt5$ with $z=(3-\sqrt5)/2$. Thus
+\[
+\lim_{N\to\infty}\kappa_N(\lambda)=\frac{C_0-C_2}{2(\lambda+1)}=\frac{3-\sqrt5}{4(\lambda+1)}.
+\]
+In this example $AF=0$ and $\fa=6$, so Theorem~\ref{thm:flip} gives $\kappa_N(\lambda)\ge1/\big(6(\lambda+1)\big)$. At $\lambda=0$ the bound $1/6\approx0.167$ compares with the exact value $(3-\sqrt5)/4\approx0.191$.
+
+\subsection{Numerical checks}\label{sec:numerics}
+The numerical results are consistency checks and play no role in the proofs. A symbolic computation with generic $U,V,\Psi$ verifies Lemma~\ref{lem:comm}, Lemma~\ref{lem:induction} for $k\le2$ at both ends, Lemma~\ref{lem:G} for $n\le8$, and the convex identity of Section~\ref{sec:convex}. A Monte Carlo computation on a pinned ring with $N=32$, $\gamma=T=1$, gives the following values, where the last column is $g_N(60)/2$.
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+Interaction $V(r)$ & $\fa$ & $\fb$ & $\ip JF/N$ & lower bound & simulated\\
+\hline
+$r^2/2$ & $6.01$ & $0.00$ & $0.999$ & $0.166$ & $0.192\pm0.005$\\
+$r^2/2+r^4/4$ & $7.96$ & $116.9$ & $0.995$ & $0.015$ & $0.467\pm0.012$\\
+\hline
+\end{tabular}
+\end{center}
+On a ring of six sites, averaging $AF$ over all $2^6$ momentum sign vectors gives zero to printed precision, as \eqref{eq:PiAF} predicts. The non-convex construction has no numerical test; its constants are far too small to be compared with a simulation.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}[leftmargin=*]
+\item Prove that the limits $N\to\infty$ and then $\lambda\downarrow0$ exist for a genuinely anharmonic lattice with velocity flips or exchange noise.
+\item Obtain a lower bound with velocity flips alone for interactions not of uniform finite type, for example with flat pieces or with derivatives that all vanish at infinity. For the Toda chain such a bound is known \cite{BernardinOlla}, by a different argument.
+\item Improve the dependence of the constants on $\gamma$. The lower bound of Theorem~\ref{thm:flip} is of order $\gamma$ as $\gamma\downarrow0$ when $\fb\ne0$.
+\item Close the gap between $\varepsilon^{m+3}$ and $\varepsilon^m$ for the noisy rotor chain.
+\item Treat vector displacements without convexity, and the momentum-conserving noise of \cite{BBO}.
+\item Verify \textup{(M)} for unbounded positions with disorder or in $d\ge2$.
+\item Proposition~\ref{prop:local} with $n=1$ and convex $V$ writes a gradient of the kinetic temperature as a conditional Liouville image of a local function. A non-gradient proof of the hydrodynamic limit for velocity flips would also require a characterisation of all closed forms, which is not addressed here.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The repository for this paper is \url{https://github.com/yspennstate/green-kubo-lower-bound-noisy-anharmonic-lattices}.
+\end{sloppypar}
+\noindent The directory \texttt{green\_kubo\_checks/} contains the following files. The script \texttt{verify\_identities.py} (Python, SymPy) performs the symbolic verification described in Section~\ref{sec:numerics}. The script \texttt{numerics.py} (Python, NumPy) samples the pinned Gibbs measure by the Metropolis algorithm, evaluates $\fa$, $\fb$, $\ip JF/N$ and the lower bound, checks the sign average of $AF$, and simulates the dynamics with velocity flips by a velocity Verlet scheme; its random seed is fixed. The file \texttt{numerics\_output.txt} is its recorded output. On December 31, 2026 both scripts were rerun with Python 3.15.2, SymPy 1.14.0 and NumPy 2.6.0: all symbolic checks passed and the numerical output coincided with the recorded file. The proofs do not rely on computer calculation. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author chose the research problem and directed the work.
+
+\emph{Discovery.} A Claude Sonnet 5.6 (Anthropic) agent formulated the results, found the proofs, wrote the verification scripts and recorded the work as research notes.
+
+\emph{Literature.} Claude Haiku 5.5 (Anthropic) summarised web pages consulted during the literature searches.
+
+\emph{Review.} A separate Claude Sonnet 5.6 agent reviewed the proofs and the statements about earlier work.
+
+\emph{Proof audit.} A further Claude Sonnet 5.6 agent audited every proof step.
+
+\emph{Writing.} Claude Sonnet 5.6 wrote the manuscript and compared the principal attributions with the cited sources.
+
+\emph{Referee.} On December 31, 2026, an independent Claude Sonnet 5.6 (Anthropic) agent refereed this manuscript, verified the upper bound and harmonic calculations, checked bibliographic citations against CrossRef and arXiv, and reran the verification scripts. Gemini (Google Antigravity) prepared the repository files and corrected links in the table of notation.
+
+The author takes full responsibility for the content of the paper.
+
+\clearpage
+\begin{sloppypar}
+\begin{thebibliography}{99}
+\bibitem{BBO} G.~Basile, C.~Bernardin and S.~Olla, \emph{Thermal conductivity for a momentum conservative model}, Comm. Math. Phys. \textbf{287} (2009), 67--98.
+\bibitem{Bernardin08} C.~Bernardin, \emph{Thermal conductivity for a noisy disordered harmonic chain}, J. Stat. Phys. \textbf{133} (2008), 417--433. arXiv:0808.0660.
+\bibitem{Bernardin09} C.~Bernardin, \emph{Thermal conductivity for a chain of anharmonic oscillators perturbed by a conservative noise}, J. Difference Equ. Appl. \textbf{17} (2011), 1135--1153; proposition numbers follow arXiv:0906.3596v1.
+\bibitem{BernardinHuveneers} C.~Bernardin and F.~Huveneers, \emph{Small perturbation of a disordered harmonic chain by a noise and an anharmonic potential}, Probab. Theory Related Fields \textbf{157} (2013), 301--331. arXiv:1111.6383.
+\bibitem{BHLLO} C.~Bernardin, F.~Huveneers, J.~L.~Lebowitz, C.~Liverani and S.~Olla, \emph{Green--Kubo formula for weakly coupled systems with noise}, Comm. Math. Phys. \textbf{334} (2015), 1377--1412; Proposition~8.6 follows arXiv:1311.7384v2.
+\bibitem{BernardinOlla} C.~Bernardin and S.~Olla, \emph{Transport properties of a chain of anharmonic oscillators with random flip of velocities}, J. Stat. Phys. \textbf{145} (2011), 1224--1255. arXiv:1105.0493.
+\bibitem{CLO} G.~Canestrari, C.~Liverani and S.~Olla, \emph{Heat equation from a deterministic dynamics}, Invent. Math. \textbf{245} (2026), 1437--1504. arXiv:2310.13338.
+\bibitem{DRH} W.~De~Roeck and F.~Huveneers, \emph{Asymptotic localization of energy in nondisordered oscillator chains}, Comm. Pure Appl. Math. \textbf{68} (2015), 1532--1568. arXiv:1305.5127.
+\bibitem{DVL} A.~Dhar, K.~Venkateshan and J.~L.~Lebowitz, \emph{Heat conduction in disordered harmonic lattices with energy conserving noise}, Phys. Rev. E \textbf{83} (2011), 021108. arXiv:1009.3212.
+\bibitem{Hormander} L.~H\"ormander, \emph{Hypoelliptic second order differential equations}, Acta Math. \textbf{119} (1967), 147--171.
+\bibitem{KLO1} T.~Komorowski, J.~L.~Lebowitz and S.~Olla, \emph{Heat flow in a periodically forced, thermostatted chain}, Comm. Math. Phys. \textbf{400} (2023), 2181--2225. arXiv:2205.03839.
+\bibitem{KLO2} T.~Komorowski, J.~L.~Lebowitz and S.~Olla, \emph{Heat flow in a periodically forced, thermostatted chain II}, J. Stat. Phys. \textbf{190} (2023), art.~87. arXiv:2209.12923.
+\bibitem{KOS16} T.~Komorowski, S.~Olla and M.~Simon, \emph{Macroscopic evolution of mechanical and thermal energy in a harmonic chain with random flip of velocities}, Kinet. Relat. Models \textbf{11} (2018), 615--645. arXiv:1609.02413.
+\bibitem{KOS26} T.~Komorowski, S.~Olla and M.~Simon, \emph{The hydrodynamic limit for the energy transport in a stochastically perturbed harmonic chain of oscillators}, arXiv:2609.11229.
+\bibitem{LiveraniOlla} C.~Liverani and S.~Olla, \emph{Toward the Fourier law for a weakly interacting anharmonic crystal}, J. Amer. Math. Soc. \textbf{25} (2012), 555--583. arXiv:1006.2900.
+\bibitem{OllaSasada} S.~Olla and M.~Sasada, \emph{Macroscopic energy diffusion for a chain of anharmonic oscillators}, Probab. Theory Related Fields \textbf{157} (2013), 721--775. arXiv:1109.5297.
+\bibitem{Petrov} V.~V.~Petrov, \emph{Sums of Independent Random Variables}, Springer, 1975.
+\bibitem{Schaefer} H.~H.~Schaefer, \emph{Banach Lattices and Positive Operators}, Springer, 1974.
+\bibitem{Titov} D.~Titov, \emph{Positive Green--Kubo conductivity, long-wave response bounds and a first anharmonic correction} (PC-2945), AI-assisted public submission, OpenRSI Foundation physics-commons, issue 869, December 13, 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/869}
+\bibitem{Varadhan} S.~R.~S.~Varadhan, \emph{Nonlinear diffusion limit for a system with nearest neighbor interactions.~II}, in \emph{Asymptotic Problems in Probability Theory: Stochastic Models and Diffusions on Fractals}, Pitman Res. Notes Math. \textbf{283}, Longman, 1993, 75--128.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{sloppypar}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+The third column gives the section in which a symbol is used in the stated sense, the fourth the page on which it is introduced.
+
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.85}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\hline Symbol & Meaning & Section & Definition\\ \hline \endhead
+\hline \endfoot
+$\Lambda_N$, $d$, $N$ & periodic lattice, dimension, side length & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}}\\
+$e$ & unit vector in the transport direction & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:e]{p.~\pageref*{def:e}}}\\
+$q_x$, $p_x$ & position and momentum at site $x$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:qp]{p.~\pageref*{def:qp}}}\\
+$Q$, $\T$ & position space, circle & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:Q]{p.~\pageref*{def:Q}}}\\
+$H$ & Hamiltonian & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$U_x$, $V_b$ & pinning and interaction potentials & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$r_b$, $r$ & stretch of a bond & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:rb]{p.~\pageref*{def:rb}}}\\
+$T$, $\mu$, $\Omega_N$ & temperature, Gibbs measure, state space & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:Tmu]{p.~\pageref*{def:Tmu}}}\\
+$\E$, $\langle\cdot,\cdot\rangle$, $\lVert\cdot\rVert$ & expectation, product and norm in $L^2(\mu)$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:ip]{p.~\pageref*{def:ip}}}\\
+(G) & global hypothesis on the state space & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+(F), $c_F$ & uniform finite type and its constant & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\
+$M$ & integer in the finite-type condition & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:M]{p.~\pageref*{def:M}}}\\
+(M) & moment condition on derivatives & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} (p.~\pageref*{sec:model}) & \mbox{\hyperref[def:condM]{p.~\pageref*{def:condM}}}\\
+$H_x$ & derivative $\partial H/\partial q_x$ & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:Hx]{p.~\pageref*{def:Hx}}}\\
+$L_x$ & one-site Liouville field & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:Lx]{p.~\pageref*{def:Lx}}}\\
+$A$ & Liouville operator & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:A]{p.~\pageref*{def:A}}}\\
+$S$, $\sigma_x$ & flip generator, sign change of $p_x$ & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:S]{p.~\pageref*{def:S}}}\\
+$\Sex$ & exchange noise generator & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:Sex]{p.~\pageref*{def:Sex}}}\\
+$Y_b$ & momentum rotation on a bond & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:Yb]{p.~\pageref*{def:Yb}}}\\
+$\gamma$ & noise strength & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\\
+$L$, $L_{\mathrm{ex}}$ & generators with flips and with exchange & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:L]{p.~\pageref*{def:L}}}\\
+$\mathsf e_x$ & local energy & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:ex]{p.~\pageref*{def:ex}}}\\
+$j_x$, $J$ & bond current and total current & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:J]{p.~\pageref*{def:J}}}\\
+$\kappa_N(\lambda)$ & finite-volume resolvent conductivity & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\\
+$\kappa^{\mathrm H}_N(\lambda)$ & Hamiltonian part, exchange noise & \mbox{\hyperref[sec:dynamics]{\S\ref*{sec:dynamics}}} (p.~\pageref*{sec:dynamics}) & \mbox{\hyperref[def:kappaH]{p.~\pageref*{def:kappaH}}}\\
+$n$ & half-degree of the polynomial $G$ & \mbox{\hyperref[sec:statements]{\S\ref*{sec:statements}}} (p.~\pageref*{sec:statements}) & \mbox{\hyperref[def:n]{p.~\pageref*{def:n}}}\\
+$c_n$ & value of the current pairing per bond & \mbox{\hyperref[sec:statements]{\S\ref*{sec:statements}}} (p.~\pageref*{sec:statements}) & \mbox{\hyperref[def:cn]{p.~\pageref*{def:cn}}}\\
+$g_N(t)$ & normalised variance of transferred energy & \mbox{\hyperref[sec:statements]{\S\ref*{sec:statements}}} (p.~\pageref*{sec:statements}) & \mbox{\hyperref[def:gN]{p.~\pageref*{def:gN}}}\\
+$\varepsilon$ & coupling of the rotor chain & \mbox{\hyperref[sec:rotor-statement]{\S\ref*{sec:rotor-statement}}} (p.~\pageref*{sec:rotor-statement}) & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$\varpi$ & pinning constant of the rotor chain & \mbox{\hyperref[sec:rotor-statement]{\S\ref*{sec:rotor-statement}}} (p.~\pageref*{sec:rotor-statement}) & \mbox{\hyperref[def:varpi]{p.~\pageref*{def:varpi}}}\\
+$m$ & noise exponent of the rotor chain & \mbox{\hyperref[sec:rotor-statement]{\S\ref*{sec:rotor-statement}}} (p.~\pageref*{sec:rotor-statement}) & \mbox{\hyperref[def:m]{p.~\pageref*{def:m}}}\\
+$R$ (operator) & rotation of $(p_0,p_1)$ & \mbox{\hyperref[sec:comm]{\S\ref*{sec:comm}}} (p.~\pageref*{sec:comm}) & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\
+$M_0$, $M_1$ & mixed first-order fields & \mbox{\hyperref[sec:comm]{\S\ref*{sec:comm}}} (p.~\pageref*{sec:comm}) & \mbox{\hyperref[def:M01]{p.~\pageref*{def:M01}}}\\
+$D_c$ & operator of a controlled function $c$ & \mbox{\hyperref[sec:comm]{\S\ref*{sec:comm}}} (p.~\pageref*{sec:comm}) & \mbox{\hyperref[def:Dc]{p.~\pageref*{def:Dc}}}\\
+$c_j$, $D_j$ & chosen controlled functions, operators & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:cj]{p.~\pageref*{def:cj}}}\\
+$\Delta$ & sum of squares of the $c_j$ & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:Delta]{p.~\pageref*{def:Delta}}}\\
+$\rho$ & radius $(p_0^2+p_1^2)^{1/2}$ & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$G$ (polynomial) & solution of $RG=p_1^{2n}-p_0^{2n}$ & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:Gpoly]{p.~\pageref*{def:Gpoly}}}\\
+$w_j$ & quotients $c_jG/\Delta$ & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:wj]{p.~\pageref*{def:wj}}}\\
+$u_0$, $u_1$ & adjoint images of the $w_j$ & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:u]{p.~\pageref*{def:u}}}\\
+$\Pi$ & average over momentum signs & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:Pi]{p.~\pageref*{def:Pi}}}\\
+$f$, $f_0$, $f_1$, $f_b$ & local test function and its parts & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:f]{p.~\pageref*{def:f}}}\\
+$F$ & sum of local test functions & \mbox{\hyperref[sec:local]{\S\ref*{sec:local}}} (p.~\pageref*{sec:local}) & \mbox{\hyperref[def:F-fn]{p.~\pageref*{def:F-fn}}}\\
+$W$ & position-weighted local energy & \mbox{\hyperref[sec:pairing]{\S\ref*{sec:pairing}}} (p.~\pageref*{sec:pairing}) & \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\
+$W_{\mathrm{kin}}$, $W_{\mathrm q}$ & kinetic and position parts of $W$ & \mbox{\hyperref[sec:pairing]{\S\ref*{sec:pairing}}} (p.~\pageref*{sec:pairing}) & \mbox{\hyperref[def:Wsplit]{p.~\pageref*{def:Wsplit}}}\\
+$\chi$, $\chi_\theta$ & cutoff, energy cutoff $\chi(H/\theta)$ & \mbox{\hyperref[sec:pairing]{\S\ref*{sec:pairing}}} (p.~\pageref*{sec:pairing}) & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$h$, $h_{\mathrm o}$, $h_{\mathrm e}$ & resolvent solution and parity parts & \mbox{\hyperref[sec:thm1]{\S\ref*{sec:thm1}}} (p.~\pageref*{sec:thm1}) & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$B$ & symmetric operator $\lambda-\gamma S$ & \mbox{\hyperref[sec:thm1]{\S\ref*{sec:thm1}}} (p.~\pageref*{sec:thm1}) & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}\\
+$F_z$ & part of $F$ odd in $p_z$ & \mbox{\hyperref[sec:thm1]{\S\ref*{sec:thm1}}} (p.~\pageref*{sec:thm1}) & \mbox{\hyperref[def:Fz]{p.~\pageref*{def:Fz}}}\\
+$\fa$, $\fb$ & volume-normalised denominator constants & \mbox{\hyperref[sec:thm1]{\S\ref*{sec:thm1}}} (p.~\pageref*{sec:thm1}) & \mbox{\hyperref[def:ab]{p.~\pageref*{def:ab}}}\\
+$\mathcal D$ & Dirichlet form of the exchange noise & \mbox{\hyperref[sec:thm2]{\S\ref*{sec:thm2}}} (p.~\pageref*{sec:thm2}) & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\
+$\fa_1$, $\fa_2$, $\fb'$ & constants for the exchange noise & \mbox{\hyperref[sec:thm2]{\S\ref*{sec:thm2}}} (p.~\pageref*{sec:thm2}) & \mbox{\hyperref[def:a1]{p.~\pageref*{def:a1}}}\\
+$\Phi$ & position-weighted total energy & \mbox{\hyperref[sec:rotor]{\S\ref*{sec:rotor}}} (p.~\pageref*{sec:rotor}) & \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\\
+$\phi$, $K$ & weight and transfer kernel & \mbox{\hyperref[sec:moments]{\S\ref*{sec:moments}}} (p.~\pageref*{sec:moments}) & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+$\nu$, $\tau$ & tilted bond density and tilt & \mbox{\hyperref[sec:moments]{\S\ref*{sec:moments}}} (p.~\pageref*{sec:moments}) & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
